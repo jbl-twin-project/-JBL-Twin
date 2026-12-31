@@ -1,1 +1,20 @@
 codemagic.yaml
+workflows:
+  jbl-twin-ios:
+    name: JBL Twin iOS
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Check project files
+        script: |
+          echo "Checking repository"
+          ls -la
+          find . -name "*.xcodeproj" -o -name "*.xcworkspace"
+      - name: Build app
+        script: |
+          xcodebuild -version
+          echo "Project check completed"
+    artifacts:
+      - build/**
